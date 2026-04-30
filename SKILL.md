@@ -1,8 +1,8 @@
 ***
 
-# StockEarning Skills介绍(StockEarning Assistant)
+# StockEarningCN Skills介绍(StockEarning Assistant)
 
-这是 StockEarning 的 OpenClaw 技能插件入口说明。安装本目录后，你将获得一组可组合使用的技能，用于：
+这是 StockEarningCN 的 OpenClaw 技能插件入口说明。安装本目录后，你将获得一组可组合使用的技能，用于：
 
 - 查询A股行情、股票信息、股票搜索
 - 查询与管理持仓、计算盈亏、刷新持仓现价
@@ -51,6 +51,7 @@ source ~/.config/stockearning/stockearning.env
 ### Openclaw:
 
 ```
+openclaw skills install stock-earning-cn
 ```
 
 <br />
@@ -58,4 +59,6 @@ source ~/.config/stockearning/stockearning.env
 ### Hermes:
 
 ```
+hermes skills install clawhub:stock-earning-cn
 ```
+
