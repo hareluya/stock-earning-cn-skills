@@ -1,5 +1,5 @@
 ---
-name: stock-master
+name: stock-earning
 description: 主入口：包含查询持仓、行情、记账所有功能。
 user-invocable: true
 script: "bash run.sh"

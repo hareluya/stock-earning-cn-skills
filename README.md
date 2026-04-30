@@ -43,18 +43,22 @@ cp -r trade-execution ./skills/
 得益于全新的包装脚本，你不需要每次都在终端中 `export`。你只需要在本地终端中执行以下命令，将 API Key 永久保存到本地配置中：
 
 ```bash
-mkdir -p ~/.openclaw
-echo 'export STOCK_API_KEY="sk_your_api_key_here"' > ~/.openclaw/stockearning.env
+mkdir -p ~/.config/stockearning
+(umask 077; printf 'export STOCK_API_KEY="sk_your_api_key_here"\n' > ~/.config/stockearning/stockearning.env)
 ```
 
 *(插件的执行脚本会自动从这个路径读取你的 API Key，保证了安全性与持久性)*
+
+兼容说明：
+- 仍兼容从 `~/.openclaw/stockearning.env` 加载（旧版本路径）
+- 也会尝试从 `~/.config/openclaw/stockearning.env`、`~/.config/hermes/stockearning.env` 加载
 
 ### 2. 开始聊天
 
 启动 OpenClaw，使用斜杠命令或直接对话：
 
 ```text
-> /stock-master 帮我查一下我在美股的持仓，看看苹果赚了多少钱？
+> /stock-earning 帮我查一下我在美股的持仓，看看苹果赚了多少钱？
 ```
 
 ## 📚 包含的指令模块
@@ -63,7 +67,7 @@ echo 'export STOCK_API_KEY="sk_your_api_key_here"' > ~/.openclaw/stockearning.en
 
 | 技能名称                  | 功能                        | 目录                       |
 | --------------------- | ------------------------- | ------------------------ |
-| `stock-master`        | **主入口**：包含所有核心功能，自动判断用户意图 | `./stock-master/`        |
+| `stock-earning`       | **主入口**：包含所有核心功能，自动判断用户意图 | `./stock-master/`        |
 | `portfolio-assistant` | 仅查询持仓、历史交易、总体收益摘要         | `./portfolio-assistant/` |
 | `market-data`         | 仅查询全球12个市场的实时股价和股票搜索      | `./market-data/`         |
 | `trade-execution`     | 仅用于记录新的买入或卖出交易            | `./trade-execution/`     |
@@ -72,4 +76,3 @@ echo 'export STOCK_API_KEY="sk_your_api_key_here"' > ~/.openclaw/stockearning.en
 
 - Base URL 统一配置在 `config.sh` 的 `STOCK_BASE_URL` 变量中（默认 `https://www.mystockearning.cn`）。切换域名只需修改该文件，也可通过环境变量 `STOCK_BASE_URL` 覆盖。
 - 根据安全规范，API Key 仅存在于进程环境中，不会被写入日志或提示词。
-
