@@ -50,6 +50,7 @@ mkdir -p ~/.config/stockearning
 *(插件的执行脚本会自动从这个路径读取你的 API Key，保证了安全性与持久性)*
 
 兼容说明：
+
 - 仍兼容从 `~/.openclaw/stockearning.env` 加载（旧版本路径）
 - 也会尝试从 `~/.config/openclaw/stockearning.env`、`~/.config/hermes/stockearning.env` 加载
 
@@ -75,4 +76,4 @@ mkdir -p ~/.config/stockearning
 ## 注意事项
 
 - Base URL 统一配置在 `config.sh` 的 `STOCK_BASE_URL` 变量中（默认 `https://www.mystockearning.cn`）。切换域名只需修改该文件，也可通过环境变量 `STOCK_BASE_URL` 覆盖。
-- 根据安全规范，API Key 仅存在于进程环境中，不会被写入日志或提示词。
+

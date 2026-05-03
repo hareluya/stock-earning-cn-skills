@@ -23,21 +23,15 @@ user-invocable: true
 
 ### 搜索股票
 当用户说 "查询腾讯的代码" 或 "寻找苹果股票" 时：
-```bash
-curl -s -H "X-API-Key: $STOCK_API_KEY" "${STOCK_BASE_URL}/api/markets/search/stocks?query={搜索词}&market={市场代码}"
-```
+- 执行 `./scripts/search_stocks.sh`（需要设置 `QUERY`，可选 `MARKET`）
 
 ### 获取实时价格
 当用户说 "查看 AAPL 的现价" 时：
-```bash
-curl -s -H "X-API-Key: $STOCK_API_KEY" "${STOCK_BASE_URL}/api/markets/stocks/{symbol}/price?market={市场代码}"
-```
+- 执行 `./scripts/get_price.sh`（需要设置 `SYMBOL`，可选 `MARKET`）
 
 ### 获取股票详情
 当用户需要股票的基本面信息时：
-```bash
-curl -s -H "X-API-Key: $STOCK_API_KEY" "${STOCK_BASE_URL}/api/markets/stocks/{symbol}/info?market={市场代码}"
-```
+- 执行 `./scripts/get_info.sh`（需要设置 `SYMBOL`，可选 `MARKET`）
 
 ## 执行规则
 1. 解析用户指令。

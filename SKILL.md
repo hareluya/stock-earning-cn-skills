@@ -1,5 +1,8 @@
-***
-
+---
+name: stock-earning-cn
+description: 这是 StockEarningCN 的 OpenClaw 技能/Skill插件入口说明。安装本目录后，你将获得一组可组合使用的技能
+user-invocable: true
+---
 # StockEarningCN Skills介绍(StockEarning Assistant)
 
 这是 StockEarningCN 的 OpenClaw 技能插件入口说明。安装本目录后，你将获得一组可组合使用的技能，用于：
@@ -17,19 +20,9 @@
 - 环境变量: `STOCK_API_KEY`
 - Base URL: 从 `config.sh` 中读取 `$STOCK_BASE_URL`（默认 `https://www.mystockearning.cn`，也可通过环境变量 `STOCK_BASE_URL` 覆盖）
 
-所有请求均使用 HTTP Header：
+所有请求均使用 HTTP Header：`X-API-Key: $STOCK_API_KEY`
 
-```bash
-X-API-Key: $STOCK_API_KEY
-```
-
-推荐安全保存（OpenClaw/Hermes 通用）：
-
-```bash
-mkdir -p ~/.config/stockearning
-(umask 077; printf 'export STOCK_API_KEY="sk_your_api_key_here"\n' > ~/.config/stockearning/stockearning.env)
-source ~/.config/stockearning/stockearning.env
-```
+推荐安全保存（OpenClaw/Hermes 通用）：使用 `./scripts/setup_api_key.sh` 生成本地密钥文件（默认写入 `~/.config/stockearning/stockearning.env`，权限 600）。
 
 ## 推荐使用方式
 
@@ -61,4 +54,3 @@ openclaw skills install stock-earning-cn
 ```
 hermes skills install clawhub:stock-earning-cn
 ```
-

@@ -16,36 +16,10 @@ user-invocable: true
 
 ### 记录新交易与券商配置
 当用户说 "我今天以 150 美元买入了 100 股苹果" 时：
-```bash
-# 1. 检查市场券商
-curl -s -H "X-API-Key: $STOCK_API_KEY" "${STOCK_BASE_URL}/api/brokers/?market={market}"
-
-# 2. 如果需要，一键导入默认券商
-curl -s -X POST -H "Content-Type: application/json" -H "X-API-Key: $STOCK_API_KEY" -d '{"market": "{market}"}' "${STOCK_BASE_URL}/api/brokers/seed-defaults"
-
-# 3. 计算手续费
-curl -s -X POST -H "Content-Type: application/json" -H "X-API-Key: $STOCK_API_KEY" -d '{
-  "broker_id": 1,
-  "trade_type": "buy",
-  "quantity": 100,
-  "price": 150.00
-}' "${STOCK_BASE_URL}/api/brokers/calculate-commission"
-
-# 4. 记录交易
-curl -s -X POST -H "Content-Type: application/json" -H "X-API-Key: $STOCK_API_KEY" -d '{
-  "symbol": "{代码}",
-  "name": "{名称}",
-  "market": "{市场}",
-  "trade_type": "{buy或sell}",
-  "quantity": {数量数字},
-  "price": {价格数字},
-  "broker_id": {从第一步获取的ID},
-  "commission": {从第三步获取},
-  "stamp_duty": {从第三步获取},
-  "transfer_fee": {从第三步获取},
-  "notes": "通过 AI Agent 记录"
-}' "${STOCK_BASE_URL}/api/trades/"
-```
+- 1) 检查市场券商：执行 `./scripts/get_brokers.sh`（需要设置 `MARKET`）
+- 2) 如需导入默认券商：执行 `./scripts/seed_defaults.sh`（需要设置 `MARKET`）
+- 3) 计算手续费：执行 `./scripts/calculate_commission.sh`（需要设置 `BROKER_ID`、`TRADE_TYPE`、`QUANTITY`、`PRICE`）
+- 4) 记录交易：执行 `./scripts/create_trade.sh`（需要设置 `SYMBOL`、`NAME`、`MARKET`、`TRADE_TYPE`、`QUANTITY`、`PRICE`、`TRADE_DATE`；可选 `COMMISSION`、`CURRENCY`、`NOTES`）
 
 ## 严格执行规则
 1. 分析用户指令。
